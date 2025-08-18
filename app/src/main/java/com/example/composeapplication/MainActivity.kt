@@ -12,8 +12,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {
-            // GreetingText(name = "Android")
-            GreetingButton()
+            GreetingText(name = "Android")
         }
     }
 }
@@ -23,17 +22,8 @@ fun GreetingText(name: String) {
     Text(text = "Hello $name!")
 }
 
-@Composable
-fun GreetingButton() {
-    Button(onClick = {}) {
-        GreetingText(name = "Button")
-        GreetingText(name = "Button2")
-    }
-}
-
 @Preview(showBackground = true)
 @Composable
 fun DefaultPreviewMainActivity() {
-    // GreetingText("Android")
-    GreetingButton()
+    GreetingText("Android")
 }
