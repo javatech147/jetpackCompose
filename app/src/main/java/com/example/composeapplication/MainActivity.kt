@@ -6,6 +6,7 @@ import androidx.activity.compose.setContent
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Button
@@ -33,6 +34,7 @@ fun GreetingText(name: String) {
             .clickable(onClick = {
                 // Handle click event here
             })
+            .padding(all = 8.dp)
     )
 }
 
