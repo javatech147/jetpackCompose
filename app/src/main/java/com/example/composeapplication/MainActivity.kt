@@ -3,6 +3,8 @@ package com.example.composeapplication
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -26,7 +28,11 @@ class MainActivity : ComponentActivity() {
 fun GreetingText(name: String) {
     Text(
         text = "Hello $name!",
-        modifier = Modifier.size(width = 100.dp, height = 30.dp)
+        modifier = Modifier
+            .size(width = 100.dp, height = 30.dp)
+            .clickable(onClick = {
+                // Handle click event here
+            })
     )
 }
 
