@@ -28,24 +28,31 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun MainScreen() {
+    val mutableStateListOfNames =
+        remember { mutableStateListOf<String>("Sachin", "Sehwag", "Dhoni") }
     Column(
         modifier = Modifier.fillMaxSize(),
         verticalArrangement = Arrangement.SpaceEvenly,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        GreetingList()
+        GreetingList(
+            mutableStateListOfNames = mutableStateListOfNames,
+            onAddNameClick = { mutableStateListOfNames.add("Raina") }
+        )
+
+        // Below code will work as well.
+//        GreetingList(mutableStateListOfNames = mutableStateListOfNames) {
+//            mutableStateListOfNames.add("Raina")
+//        }
     }
 }
 
 @Composable
-fun GreetingList() {
-    val mutableStateList = remember { mutableStateListOf<String>("Sachin", "Sehwag", "Dhoni") }
-    for (name in mutableStateList) {
+fun GreetingList(mutableStateListOfNames: List<String>, onAddNameClick: () -> Unit) {
+    for (name in mutableStateListOfNames) {
         Greeting(name = name)
     }
-    Button(onClick = {
-        mutableStateList.add("Raina")
-    }) {
+    Button(onClick = onAddNameClick) {
         Text("Add Player")
     }
 }
