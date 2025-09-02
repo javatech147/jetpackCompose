@@ -32,6 +32,8 @@ class MainActivity : ComponentActivity() {
 fun MainScreen() {
     val mutableStateListOfNames =
         remember { mutableStateListOf<String>("Sachin", "Sehwag", "Dhoni") }
+    val newNameStateContent = remember { mutableStateOf("") }
+
     Column(
         modifier = Modifier.fillMaxSize(),
         verticalArrangement = Arrangement.SpaceEvenly,
@@ -39,25 +41,26 @@ fun MainScreen() {
     ) {
         GreetingList(
             mutableStateListOfNames = mutableStateListOfNames,
-            onAddNameClick = { mutableStateListOfNames.add("Raina") }
+            onAddNameClick = { mutableStateListOfNames.add(newNameStateContent.value) },
+            newNameStateValue = newNameStateContent.value,
+            onTextFieldValueChange = { newValue ->
+                newNameStateContent.value = newValue
+            }
         )
-
-        // Below code will work as well.
-//        GreetingList(mutableStateListOfNames = mutableStateListOfNames) {
-//            mutableStateListOfNames.add("Raina")
-//        }
     }
 }
 
 @Composable
-fun GreetingList(mutableStateListOfNames: List<String>, onAddNameClick: () -> Unit) {
+fun GreetingList(
+    mutableStateListOfNames: List<String>,
+    onAddNameClick: () -> Unit,
+    newNameStateValue: String,
+    onTextFieldValueChange: (newValue: String) -> Unit
+) {
     for (name in mutableStateListOfNames) {
         Greeting(name = name)
     }
-    val newNameStateContent = remember { mutableStateOf("") }
-    TextField(value = newNameStateContent.value, onValueChange = { newValue ->
-        newNameStateContent.value = newValue
-    })
+    TextField(value = newNameStateValue, onValueChange = onTextFieldValueChange)
 
     Button(onClick = onAddNameClick) {
         Text("Add Player")
