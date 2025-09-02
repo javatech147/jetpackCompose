@@ -6,6 +6,7 @@ import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.Button
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -14,27 +15,37 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.sp
 
-private val namesList = listOf<String>("Sachin", "Sehwag", "Dhoni", "Raina", "Yuvraj", "Kohli")
+private val namesList = mutableListOf("Sachin", "Sehwag", "Dhoni")
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {
-            GreetingList(namesList)
+            MainScreen()
         }
     }
 }
 
 @Composable
-fun GreetingList(names: List<String>) {
+fun MainScreen() {
     Column(
         modifier = Modifier.fillMaxSize(),
         verticalArrangement = Arrangement.SpaceEvenly,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        for (name in names) {
-            Greeting(name = name)
-        }
+        GreetingList()
+    }
+}
+
+@Composable
+fun GreetingList() {
+    for (name in namesList) {
+        Greeting(name = name)
+    }
+    Button(onClick = {
+        namesList.add("Raina")
+    }) {
+        Text("Add Player")
     }
 }
 
@@ -49,5 +60,5 @@ fun Greeting(name: String) {
 @Preview(showBackground = true)
 @Composable
 fun DefaultPreviewMainActivity() {
-    GreetingList(names = namesList)
+    MainScreen()
 }
