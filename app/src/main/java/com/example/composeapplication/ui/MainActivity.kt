@@ -109,7 +109,7 @@ fun ProfilePicture(imageRes: Int, onlineStatus: Boolean) {
         shape = CircleShape,
         border = BorderStroke(
             width = 2.dp,
-            color = if (onlineStatus) MaterialTheme.colorScheme.lightGreen else Color.Gray
+            color = if (onlineStatus) MaterialTheme.colorScheme.lightGreen else Color.Red
         ),
         modifier = Modifier.padding(16.dp),
         elevation = CardDefaults.cardElevation(4.dp)
