@@ -10,11 +10,12 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.State
+import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import com.example.composeapplication.viewmodel.MainViewModel
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -26,8 +27,8 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-fun MainScreen() {
-    val newNameStateContent = remember { mutableStateOf("") }
+fun MainScreen(mainViewModel: MainViewModel = MainViewModel()) {
+    val textFieldState: State<String> = mainViewModel.textFieldState.observeAsState("")
 
     Column(
         modifier = Modifier.fillMaxSize(),
@@ -35,9 +36,9 @@ fun MainScreen() {
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         GreetingList(
-            newNameStateValue = newNameStateContent.value,
+            textFieldValue = textFieldState.value,
             onTextFieldValueChange = { newValue ->
-                newNameStateContent.value = newValue
+                mainViewModel.onTextFieldValueChange(newValue)
             }
         )
     }
@@ -45,13 +46,13 @@ fun MainScreen() {
 
 @Composable
 fun GreetingList(
-    newNameStateValue: String,
+    textFieldValue: String,
     onTextFieldValueChange: (newValue: String) -> Unit
 ) {
-    TextField(value = newNameStateValue, onValueChange = onTextFieldValueChange)
+    TextField(value = textFieldValue, onValueChange = onTextFieldValueChange)
 
     Button(onClick = { }) {
-        Text(newNameStateValue)
+        Text(textFieldValue)
     }
 }
 
