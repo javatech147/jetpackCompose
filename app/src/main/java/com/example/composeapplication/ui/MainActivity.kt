@@ -32,7 +32,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.example.composeapplication.R
+import com.example.composeapplication.model.UserProfile
 import com.example.composeapplication.ui.theme.ComposeApplicationTheme
 import com.example.composeapplication.ui.theme.lightGreen
 
@@ -48,11 +48,12 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-fun MainScreen() {
+fun MainScreen(userProfileList: List<UserProfile> = com.example.composeapplication.model.userProfileList) {
     Scaffold(topBar = { AppBar() }) { innerPadding ->
         Column(modifier = Modifier.padding(paddingValues = innerPadding)) {
-            ProfileCard()
-            ProfileCard()
+            for (userProfile in userProfileList) {
+                ProfileCard(userProfile)
+            }
         }
     }
 }
@@ -78,7 +79,7 @@ fun AppBar() {
 }
 
 @Composable
-fun ProfileCard() {
+fun ProfileCard(userProfile: UserProfile) {
     Card(
         modifier = Modifier
             .padding(top = 16.dp, start = 16.dp, end = 16.dp)
@@ -94,25 +95,25 @@ fun ProfileCard() {
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.Start
         ) {
-            ProfilePicture()
-            ProfileContent()
+            ProfilePicture(imageRes = userProfile.profilePicRes, onlineStatus = userProfile.status)
+            ProfileContent(name = userProfile.name, onlineStatus = userProfile.status)
         }
     }
 }
 
 @Composable
-fun ProfilePicture() {
+fun ProfilePicture(imageRes: Int, onlineStatus: Boolean) {
     Card(
         shape = CircleShape,
         border = BorderStroke(
             width = 2.dp,
-            color = MaterialTheme.colorScheme.lightGreen
+            color = if (onlineStatus) MaterialTheme.colorScheme.lightGreen else Color.Gray
         ),
         modifier = Modifier.padding(16.dp),
         elevation = CardDefaults.cardElevation(4.dp)
     ) {
         Image(
-            painter = painterResource(id = R.drawable.ic_launcher_background),
+            painter = painterResource(id = imageRes),
             contentDescription = "Profile Picture",
             modifier = Modifier.size(72.dp),
             contentScale = ContentScale.Crop
@@ -121,15 +122,19 @@ fun ProfilePicture() {
 }
 
 @Composable
-fun ProfileContent() {
+fun ProfileContent(name: String, onlineStatus: Boolean) {
     Column(
         modifier = Modifier
             .padding(8.dp)
             .fillMaxWidth()
     ) {
-        Text(text = "John Doe", style = MaterialTheme.typography.titleLarge)
         Text(
-            text = "Active now",
+            text = name,
+            style = MaterialTheme.typography.titleLarge,
+            color = Color.Black.copy(if (onlineStatus) 1f else 0.5f)
+        )
+        Text(
+            text = if (onlineStatus) "Active now" else "Offline",
             style = MaterialTheme.typography.bodySmall,
             color = Color.Black.copy(alpha = 0.5f)
         )
