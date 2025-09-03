@@ -6,15 +6,11 @@ import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.Button
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
-import com.example.composeapplication.viewmodel.MainViewModel
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -26,32 +22,13 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-fun MainScreen(mainViewModel: MainViewModel = MainViewModel()) {
-    val textFieldState = mainViewModel.textFieldState.observeAsState("")
-
+fun MainScreen() {
     Column(
         modifier = Modifier.fillMaxSize(),
         verticalArrangement = Arrangement.SpaceEvenly,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        GreetingList(
-            textFieldValue = textFieldState.value,
-            onTextFieldValueChange = { newValue ->
-                mainViewModel.onTextFieldValueChange(newValue)
-            }
-        )
-    }
-}
-
-@Composable
-fun GreetingList(
-    textFieldValue: String,
-    onTextFieldValueChange: (newValue: String) -> Unit
-) {
-    TextField(value = textFieldValue, onValueChange = onTextFieldValueChange)
-
-    Button(onClick = { }) {
-        Text(textFieldValue)
+        Text(text = "Hello, World!")
     }
 }
 
