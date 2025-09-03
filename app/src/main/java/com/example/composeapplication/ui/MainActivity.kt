@@ -60,8 +60,14 @@ fun MainScreen() {
 @Composable
 fun AppBar() {
     TopAppBar(
-        navigationIcon = { Icon(Icons.Default.Home, contentDescription = "Home") },
-        title = { Text("Home") },
+        navigationIcon = {
+            Icon(
+                Icons.Default.Home,
+                contentDescription = "Home",
+                modifier = Modifier.padding(start = 12.dp)
+            )
+        },
+        title = { Text("Home Users", modifier = Modifier.padding(horizontal = 24.dp)) },
         colors = TopAppBarDefaults.topAppBarColors(
             containerColor = MaterialTheme.colorScheme.primary,
             titleContentColor = Color.White,
