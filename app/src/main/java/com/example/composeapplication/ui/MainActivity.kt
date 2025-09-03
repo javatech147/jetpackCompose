@@ -28,7 +28,7 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun MainScreen(mainViewModel: MainViewModel = MainViewModel()) {
-    val textFieldState: State<String> = mainViewModel.textFieldState.observeAsState("")
+    val textFieldState = mainViewModel.textFieldState.observeAsState("")
 
     Column(
         modifier = Modifier.fillMaxSize(),
