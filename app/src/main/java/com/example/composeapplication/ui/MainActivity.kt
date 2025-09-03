@@ -126,7 +126,7 @@ fun ProfileContent() {
             .padding(8.dp)
             .fillMaxWidth()
     ) {
-        Text(text = "John Doe", style = MaterialTheme.typography.headlineSmall)
+        Text(text = "John Doe", style = MaterialTheme.typography.titleLarge)
         Text(
             text = "Active now",
             style = MaterialTheme.typography.bodySmall,
