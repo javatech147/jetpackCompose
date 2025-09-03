@@ -52,6 +52,7 @@ fun MainScreen() {
     Scaffold(topBar = { AppBar() }) { innerPadding ->
         Column(modifier = Modifier.padding(paddingValues = innerPadding)) {
             ProfileCard()
+            ProfileCard()
         }
     }
 }
@@ -80,7 +81,7 @@ fun AppBar() {
 fun ProfileCard() {
     Card(
         modifier = Modifier
-            .padding(16.dp)
+            .padding(top = 16.dp, start = 16.dp, end = 16.dp)
             .fillMaxWidth()
             .wrapContentHeight(align = Alignment.Top),
         elevation = CardDefaults.cardElevation(8.dp),
