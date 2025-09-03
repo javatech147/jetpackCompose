@@ -6,6 +6,7 @@ import androidx.activity.compose.setContent
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -15,6 +16,7 @@ import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -85,9 +87,19 @@ fun ProfilePicture() {
 
 @Composable
 fun ProfileContent() {
-    Text(text = "Profile Content")
+    Column(
+        modifier = Modifier
+            .padding(8.dp)
+            .fillMaxWidth()
+    ) {
+        Text(text = "John Doe", style = MaterialTheme.typography.headlineSmall)
+        Text(
+            text = "Active now",
+            style = MaterialTheme.typography.bodySmall,
+            color = Color.Black.copy(alpha = 0.5f)
+        )
+    }
 }
-
 
 @Preview(showBackground = true)
 @Composable
