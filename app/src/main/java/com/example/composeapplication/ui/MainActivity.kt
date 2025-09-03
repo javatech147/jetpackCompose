@@ -29,6 +29,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.composeapplication.R
 import com.example.composeapplication.ui.theme.ComposeApplicationTheme
+import com.example.composeapplication.ui.theme.lightGreen
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -77,7 +78,10 @@ fun ProfileCard() {
 fun ProfilePicture() {
     Card(
         shape = CircleShape,
-        border = BorderStroke(2.dp, Color.Green),
+        border = BorderStroke(
+            width = 2.dp,
+            color = MaterialTheme.colorScheme.lightGreen
+        ),
         modifier = Modifier.padding(16.dp),
         elevation = CardDefaults.cardElevation(4.dp)
     ) {

@@ -1,5 +1,7 @@
 package com.example.composeapplication.ui.theme
 
+import androidx.compose.material3.ColorScheme
+import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 
 val Purple80 = Color(0xFFD0BCFF)
@@ -11,3 +13,10 @@ val PurpleGrey40 = Color(0xFF625b71)
 val Pink40 = Color(0xFF7D5260)
 
 val lightBackgroundColor = Color(0x60DCDCDC)
+
+val lightGreen200 = Color(0x9932CD32)
+
+val ColorScheme.lightGreen: Color
+    @Composable
+    get() = lightGreen200
+
