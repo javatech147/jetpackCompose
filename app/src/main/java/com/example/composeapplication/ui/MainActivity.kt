@@ -12,6 +12,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.wrapContentHeight
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Home
@@ -50,9 +52,9 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun MainScreen(userProfileList: List<UserProfile> = com.example.composeapplication.model.userProfileList) {
     Scaffold(topBar = { AppBar() }) { innerPadding ->
-        Column(modifier = Modifier.padding(paddingValues = innerPadding)) {
-            for (userProfile in userProfileList) {
-                ProfileCard(userProfile)
+        LazyColumn(modifier = Modifier.padding(paddingValues = innerPadding)) {
+            items(userProfileList) { userProfile ->
+                ProfileCard(userProfile = userProfile)
             }
         }
     }
