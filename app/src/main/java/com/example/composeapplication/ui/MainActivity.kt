@@ -8,6 +8,7 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -33,6 +34,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.example.composeapplication.model.UserProfile
 import com.example.composeapplication.ui.theme.ComposeApplicationTheme
@@ -97,14 +99,22 @@ fun ProfileCard(userProfile: UserProfile) {
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.Start
         ) {
-            ProfilePicture(imageRes = userProfile.profilePicRes, onlineStatus = userProfile.status)
-            ProfileContent(name = userProfile.name, onlineStatus = userProfile.status)
+            ProfilePicture(
+                imageRes = userProfile.profilePicRes,
+                onlineStatus = userProfile.status,
+                size = 72.dp
+            )
+            ProfileContent(
+                name = userProfile.name,
+                onlineStatus = userProfile.status,
+                alignment = Alignment.Start
+            )
         }
     }
 }
 
 @Composable
-fun ProfilePicture(imageRes: Int, onlineStatus: Boolean) {
+fun ProfilePicture(imageRes: Int, onlineStatus: Boolean, size: Dp) {
     Card(
         shape = CircleShape,
         border = BorderStroke(
@@ -117,18 +127,18 @@ fun ProfilePicture(imageRes: Int, onlineStatus: Boolean) {
         Image(
             painter = painterResource(id = imageRes),
             contentDescription = "Profile Picture",
-            modifier = Modifier.size(72.dp),
+            modifier = Modifier.size(size = size),
             contentScale = ContentScale.Crop
         )
     }
 }
 
 @Composable
-fun ProfileContent(name: String, onlineStatus: Boolean) {
+fun ProfileContent(name: String, onlineStatus: Boolean, alignment: Alignment.Horizontal) {
     Column(
         modifier = Modifier
-            .padding(8.dp)
-            .fillMaxWidth()
+            .padding(8.dp),
+        horizontalAlignment = alignment
     ) {
         Text(
             text = name,
@@ -140,6 +150,38 @@ fun ProfileContent(name: String, onlineStatus: Boolean) {
             style = MaterialTheme.typography.bodySmall,
             color = Color.Black.copy(alpha = 0.5f)
         )
+    }
+}
+
+@Composable
+fun UserProfileDetailsScreen(userProfile: UserProfile = com.example.composeapplication.model.userProfileList[0]) {
+    Scaffold(topBar = { AppBar() }) { innerPadding ->
+        Column(
+            modifier = Modifier
+                .padding(innerPadding)
+                .fillMaxSize(),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Top
+        ) {
+            ProfilePicture(
+                imageRes = userProfile.profilePicRes,
+                onlineStatus = userProfile.status,
+                size = 200.dp
+            )
+            ProfileContent(
+                name = userProfile.name,
+                onlineStatus = userProfile.status,
+                alignment = Alignment.CenterHorizontally
+            )
+        }
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+fun UserProfileDetailsScreenPreview() {
+    ComposeApplicationTheme {
+        UserProfileDetailsScreen()
     }
 }
 
