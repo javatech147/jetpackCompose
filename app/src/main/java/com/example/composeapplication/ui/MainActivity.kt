@@ -4,6 +4,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -16,6 +17,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -30,6 +32,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -71,7 +74,10 @@ fun UserApplication(userProfiles: List<UserProfile> = userProfileList) {
             })
         ) { navBackStackEntry ->
             // Get userId from backStackEntry arguments and pass it to UserProfileDetailsScreen
-            UserProfileDetailsScreen(navBackStackEntry.arguments?.getInt("userId") ?: 0)
+            UserProfileDetailsScreen(
+                userId = navBackStackEntry.arguments?.getInt("userId") ?: 0,
+                navController
+            )
         }
     }
 }
@@ -79,7 +85,12 @@ fun UserApplication(userProfiles: List<UserProfile> = userProfileList) {
 
 @Composable
 fun MainScreen(userProfileList: List<UserProfile>, navController: NavHostController?) {
-    Scaffold(topBar = { AppBar() }) { innerPadding ->
+    Scaffold(topBar = {
+        AppBar(
+            title = "User List",
+            imageVector = Icons.Default.Home
+        ) {}
+    }) { innerPadding ->
         LazyColumn(modifier = Modifier.padding(paddingValues = innerPadding)) {
             items(items = userProfileList) { userProfile ->
                 ProfileCard(userProfile = userProfile) {
@@ -92,16 +103,18 @@ fun MainScreen(userProfileList: List<UserProfile>, navController: NavHostControl
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun AppBar() {
+fun AppBar(title: String, imageVector: ImageVector, onBackNavClick: () -> Unit) {
     TopAppBar(
         navigationIcon = {
             Icon(
-                Icons.Default.Home,
+                imageVector = imageVector,
                 contentDescription = "Home",
-                modifier = Modifier.padding(start = 12.dp)
+                modifier = Modifier
+                    .padding(start = 12.dp)
+                    .clickable(onClick = { onBackNavClick.invoke() })
             )
         },
-        title = { Text("Home Users", modifier = Modifier.padding(horizontal = 24.dp)) },
+        title = { Text(title, modifier = Modifier.padding(horizontal = 24.dp)) },
         colors = TopAppBarDefaults.topAppBarColors(
             containerColor = MaterialTheme.colorScheme.primary,
             titleContentColor = Color.White,
@@ -182,9 +195,16 @@ fun ProfileContent(name: String, onlineStatus: Boolean, alignment: Alignment.Hor
 }
 
 @Composable
-fun UserProfileDetailsScreen(userId: Int) {
+fun UserProfileDetailsScreen(userId: Int, navController: NavHostController?) {
     val userProfile = userProfileList.first { it.id == userId }
-    Scaffold(topBar = { AppBar() }) { innerPadding ->
+    Scaffold(topBar = {
+        AppBar(
+            title = userProfile.name,
+            imageVector = Icons.AutoMirrored.Filled.ArrowBack
+        ) {
+            navController?.navigateUp()
+        }
+    }) { innerPadding ->
         Column(
             modifier = Modifier
                 .padding(innerPadding)
@@ -210,7 +230,7 @@ fun UserProfileDetailsScreen(userId: Int) {
 @Composable
 fun UserProfileDetailsScreenPreview() {
     ComposeApplicationTheme {
-        UserProfileDetailsScreen(userId = 0)
+        UserProfileDetailsScreen(userId = 0, navController = null)
     }
 }
 
