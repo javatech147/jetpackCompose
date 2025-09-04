@@ -33,8 +33,13 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.navigation.NavHostController
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
 import coil3.compose.AsyncImage
 import com.example.composeapplication.model.UserProfile
+import com.example.composeapplication.model.userProfileList
 import com.example.composeapplication.ui.theme.ComposeApplicationTheme
 import com.example.composeapplication.ui.theme.lightGreen
 
@@ -43,18 +48,34 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         setContent {
             ComposeApplicationTheme {
-                MainScreen()
+                UserApplication()
             }
         }
     }
 }
 
 @Composable
-fun MainScreen(userProfileList: List<UserProfile> = com.example.composeapplication.model.userProfileList) {
+fun UserApplication(userProfiles: List<UserProfile> = userProfileList) {
+    val navController = rememberNavController()
+    NavHost(navController = navController, startDestination = "user_list") {
+        composable("user_list") {
+            MainScreen(userProfiles, navController)
+        }
+        composable("user_profile") {
+            UserProfileDetailsScreen(userProfiles[0])
+        }
+    }
+}
+
+
+@Composable
+fun MainScreen(userProfileList: List<UserProfile>, navController: NavHostController?) {
     Scaffold(topBar = { AppBar() }) { innerPadding ->
         LazyColumn(modifier = Modifier.padding(paddingValues = innerPadding)) {
-            items(userProfileList) { userProfile ->
-                ProfileCard(userProfile = userProfile)
+            items(items = userProfileList) { userProfile ->
+                ProfileCard(userProfile = userProfile) {
+                    navController?.navigate(route = "user_profile")
+                }
             }
         }
     }
@@ -81,7 +102,7 @@ fun AppBar() {
 }
 
 @Composable
-fun ProfileCard(userProfile: UserProfile) {
+fun ProfileCard(userProfile: UserProfile, onCardItemClicked: () -> Unit) {
     Card(
         modifier = Modifier
             .padding(top = 16.dp, start = 16.dp, end = 16.dp)
@@ -90,7 +111,8 @@ fun ProfileCard(userProfile: UserProfile) {
         elevation = CardDefaults.cardElevation(8.dp),
         colors = CardDefaults.cardColors(
             containerColor = Color.White
-        )
+        ),
+        onClick = { onCardItemClicked.invoke() }
     ) {
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -151,7 +173,7 @@ fun ProfileContent(name: String, onlineStatus: Boolean, alignment: Alignment.Hor
 }
 
 @Composable
-fun UserProfileDetailsScreen(userProfile: UserProfile = com.example.composeapplication.model.userProfileList[0]) {
+fun UserProfileDetailsScreen(userProfile: UserProfile = userProfileList[0]) {
     Scaffold(topBar = { AppBar() }) { innerPadding ->
         Column(
             modifier = Modifier
@@ -186,6 +208,6 @@ fun UserProfileDetailsScreenPreview() {
 @Composable
 fun DefaultPreviewMainActivity() {
     ComposeApplicationTheme {
-        MainScreen()
+        MainScreen(userProfileList, null)
     }
 }
