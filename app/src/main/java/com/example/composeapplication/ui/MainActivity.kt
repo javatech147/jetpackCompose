@@ -30,13 +30,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
-import coil3.imageLoader
-import coil3.util.DebugLogger
 import com.example.composeapplication.model.UserProfile
 import com.example.composeapplication.ui.theme.ComposeApplicationTheme
 import com.example.composeapplication.ui.theme.lightGreen
