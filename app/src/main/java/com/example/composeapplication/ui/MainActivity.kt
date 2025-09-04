@@ -4,7 +4,6 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -31,11 +30,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import coil3.compose.AsyncImage
+import coil3.imageLoader
+import coil3.util.DebugLogger
 import com.example.composeapplication.model.UserProfile
 import com.example.composeapplication.ui.theme.ComposeApplicationTheme
 import com.example.composeapplication.ui.theme.lightGreen
@@ -100,7 +101,7 @@ fun ProfileCard(userProfile: UserProfile) {
             horizontalArrangement = Arrangement.Start
         ) {
             ProfilePicture(
-                imageRes = userProfile.profilePicRes,
+                imageUrl = userProfile.imageUrl,
                 onlineStatus = userProfile.status,
                 size = 72.dp
             )
@@ -114,7 +115,7 @@ fun ProfileCard(userProfile: UserProfile) {
 }
 
 @Composable
-fun ProfilePicture(imageRes: Int, onlineStatus: Boolean, size: Dp) {
+fun ProfilePicture(imageUrl: String, onlineStatus: Boolean, size: Dp) {
     Card(
         shape = CircleShape,
         border = BorderStroke(
@@ -124,11 +125,14 @@ fun ProfilePicture(imageRes: Int, onlineStatus: Boolean, size: Dp) {
         modifier = Modifier.padding(16.dp),
         elevation = CardDefaults.cardElevation(4.dp)
     ) {
-        Image(
-            painter = painterResource(id = imageRes),
+        val imageLoader = LocalContext.current.imageLoader.newBuilder()
+            .logger(DebugLogger())
+            .build()
+        AsyncImage(
+            model = imageUrl,
             contentDescription = "Profile Picture",
             modifier = Modifier.size(size = size),
-            contentScale = ContentScale.Crop
+            imageLoader = imageLoader
         )
     }
 }
@@ -164,7 +168,7 @@ fun UserProfileDetailsScreen(userProfile: UserProfile = com.example.composeappli
             verticalArrangement = Arrangement.Top
         ) {
             ProfilePicture(
-                imageRes = userProfile.profilePicRes,
+                imageUrl = userProfile.imageUrl,
                 onlineStatus = userProfile.status,
                 size = 200.dp
             )
