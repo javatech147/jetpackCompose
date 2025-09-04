@@ -34,9 +34,11 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
 import coil3.compose.AsyncImage
 import com.example.composeapplication.model.UserProfile
 import com.example.composeapplication.model.userProfileList
@@ -61,8 +63,15 @@ fun UserApplication(userProfiles: List<UserProfile> = userProfileList) {
         composable(route = "user_list") {
             MainScreen(userProfiles, navController)
         }
-        composable(route = "user_profile") {
-            UserProfileDetailsScreen()
+        // Define route with argument
+        composable(
+            route = "user_profile/{userId}",        // Create deeplink that will accept userId
+            arguments = listOf(navArgument(name = "userId") { // pass userId to the arguments
+                type = NavType.IntType // Define type of passed argument. here userId of Int type
+            })
+        ) { navBackStackEntry ->
+            // Get userId from backStackEntry arguments and pass it to UserProfileDetailsScreen
+            UserProfileDetailsScreen(navBackStackEntry.arguments?.getInt("userId") ?: 0)
         }
     }
 }
@@ -74,7 +83,7 @@ fun MainScreen(userProfileList: List<UserProfile>, navController: NavHostControl
         LazyColumn(modifier = Modifier.padding(paddingValues = innerPadding)) {
             items(items = userProfileList) { userProfile ->
                 ProfileCard(userProfile = userProfile) {
-                    navController?.navigate(route = "user_profile")
+                    navController?.navigate(route = "user_profile/${userProfile.id}")
                 }
             }
         }
@@ -173,7 +182,8 @@ fun ProfileContent(name: String, onlineStatus: Boolean, alignment: Alignment.Hor
 }
 
 @Composable
-fun UserProfileDetailsScreen(userProfile: UserProfile = userProfileList[0]) {
+fun UserProfileDetailsScreen(userId: Int) {
+    val userProfile = userProfileList.first { it.id == userId }
     Scaffold(topBar = { AppBar() }) { innerPadding ->
         Column(
             modifier = Modifier
@@ -200,7 +210,7 @@ fun UserProfileDetailsScreen(userProfile: UserProfile = userProfileList[0]) {
 @Composable
 fun UserProfileDetailsScreenPreview() {
     ComposeApplicationTheme {
-        UserProfileDetailsScreen()
+        UserProfileDetailsScreen(userId = 0)
     }
 }
 
