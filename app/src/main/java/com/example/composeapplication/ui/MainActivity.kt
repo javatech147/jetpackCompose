@@ -125,14 +125,10 @@ fun ProfilePicture(imageUrl: String, onlineStatus: Boolean, size: Dp) {
         modifier = Modifier.padding(16.dp),
         elevation = CardDefaults.cardElevation(4.dp)
     ) {
-        val imageLoader = LocalContext.current.imageLoader.newBuilder()
-            .logger(DebugLogger())
-            .build()
         AsyncImage(
             model = imageUrl,
             contentDescription = "Profile Picture",
-            modifier = Modifier.size(size = size),
-            imageLoader = imageLoader
+            modifier = Modifier.size(size = size)
         )
     }
 }
