@@ -58,11 +58,11 @@ class MainActivity : ComponentActivity() {
 fun UserApplication(userProfiles: List<UserProfile> = userProfileList) {
     val navController = rememberNavController()
     NavHost(navController = navController, startDestination = "user_list") {
-        composable("user_list") {
+        composable(route = "user_list") {
             MainScreen(userProfiles, navController)
         }
-        composable("user_profile") {
-            UserProfileDetailsScreen(userProfiles[0])
+        composable(route = "user_profile") {
+            UserProfileDetailsScreen()
         }
     }
 }
@@ -208,6 +208,6 @@ fun UserProfileDetailsScreenPreview() {
 @Composable
 fun DefaultPreviewMainActivity() {
     ComposeApplicationTheme {
-        MainScreen(userProfileList, null)
+        MainScreen(userProfileList, navController = null)
     }
 }
