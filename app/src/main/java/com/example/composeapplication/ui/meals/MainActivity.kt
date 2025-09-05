@@ -1,4 +1,4 @@
-package com.example.composeapplication.ui
+package com.example.composeapplication.ui.meals
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
