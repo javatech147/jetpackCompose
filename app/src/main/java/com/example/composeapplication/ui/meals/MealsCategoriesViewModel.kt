@@ -2,13 +2,13 @@ package com.example.composeapplication.ui.meals
 
 import androidx.lifecycle.ViewModel
 import com.example.composeapplication.model.MealsCategoriesRepository
-import com.example.composeapplication.model.response.Category
+import com.example.composeapplication.model.MealsCategoryState
 
 class MealsCategoriesViewModel(
     val mealsCategoriesRepository: MealsCategoriesRepository = MealsCategoriesRepository()
 ) : ViewModel() {
 
-    fun getMealsCategories(): List<Category> {
-        return mealsCategoriesRepository.getMealsCategories().categories
+    fun getMealsCategories(responseCallBack: (response: MealsCategoryState) -> Unit) {
+        mealsCategoriesRepository.getMealsCategories(responseCallBack)
     }
 }

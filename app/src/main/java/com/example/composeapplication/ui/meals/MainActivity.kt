@@ -5,8 +5,13 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.composeapplication.model.MealsCategoryState
+import com.example.composeapplication.model.response.Category
 import com.example.composeapplication.ui.theme.ComposeApplicationTheme
 
 class MainActivity : ComponentActivity() {
@@ -14,22 +19,41 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         setContent {
             ComposeApplicationTheme {
-                HelloWorld()
+                GetMealsCategories()
             }
         }
     }
 }
 
 @Composable
-fun HelloWorld() {
+fun GetMealsCategories() {
     val mealsCategoriesViewModel = viewModel<MealsCategoriesViewModel>()
-    Text(text = "Hello World!")
+    val rememberMeals: MutableState<List<Category>> = remember { mutableStateOf(emptyList()) }
+    mealsCategoriesViewModel.getMealsCategories {
+        when (it) {
+            is MealsCategoryState.Loading -> {
+                // Show loading state
+            }
+
+            is MealsCategoryState.Success -> {
+                val categories = it.data
+                println("Fetched Categories: $categories")
+                rememberMeals.value = categories ?: emptyList()
+            }
+
+            is MealsCategoryState.Error -> {
+                // Handle error state
+                println("Error: ${it.exception.message}")
+            }
+        }
+    }
+    Text(rememberMeals.value.toString())
 }
 
 @Preview(showBackground = true)
 @Composable
 fun DefaultPreviewMainActivity() {
     ComposeApplicationTheme {
-        HelloWorld()
+        GetMealsCategories()
     }
 }
