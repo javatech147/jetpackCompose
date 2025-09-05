@@ -1,12 +1,14 @@
 package com.example.composeapplication.model.response
 
+import com.google.gson.annotations.SerializedName
+
 data class MealsCategoriesResponse(
     val categories: List<Category>
 )
 
 data class Category(
-    val idCategory: String,
-    val strCategory: String,
-    val strCategoryThumb: String,
-    val strCategoryDescription: String
+    @SerializedName("idCategory") val id: String,
+    @SerializedName("strCategory") val name: String,
+    @SerializedName("strCategoryThumb") val imageUrl: String,
+    @SerializedName("strCategoryDescription") val description: String
 )
