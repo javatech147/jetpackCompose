@@ -25,8 +25,8 @@ import com.example.composeapplication.ui.theme.ComposeApplicationTheme
 @Composable
 fun MealDetailsScreen(category: Category?) {
     Column(
-        modifier = Modifier.fillMaxSize(),
-        horizontalAlignment = Alignment.CenterHorizontally
+        modifier = Modifier.fillMaxSize().padding(16.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         val imageLoader = LocalContext.current.imageLoader.newBuilder()
             .logger(DebugLogger())
