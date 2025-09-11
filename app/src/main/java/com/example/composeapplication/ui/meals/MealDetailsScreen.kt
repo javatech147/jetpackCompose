@@ -34,6 +34,8 @@ fun MealDetailsScreen(category: Category?) {
         AsyncImage(
             model = category?.imageUrl,
             contentDescription = "Profile Picture",
+            placeholder = painterResource(R.drawable.ic_launcher_background),
+            fallback = painterResource(R.drawable.ic_launcher_background),
             modifier = Modifier
                 .size(size = 288.dp)
                 .padding(4.dp)
