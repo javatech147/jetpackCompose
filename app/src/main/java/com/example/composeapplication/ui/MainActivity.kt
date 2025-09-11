@@ -4,9 +4,11 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.runtime.Composable
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
 import com.example.composeapplication.ui.meals.GetMealsCategories
 import com.example.composeapplication.ui.meals.MealDetailsScreen
 import com.example.composeapplication.ui.theme.ComposeApplicationTheme
@@ -27,15 +29,20 @@ fun NavigationComposeRoute() {
     val navController = rememberNavController()
     NavHost(navController = navController, startDestination = MEALS_CATEGORIES_SCREEN) {
         composable(route = MEALS_CATEGORIES_SCREEN) {
-            GetMealsCategories(onCategoryItemClick = {
-                navController.navigate(MEAL_DETAILS_SCREEN)
+            GetMealsCategories(onCategoryItemClick = { categoryId ->
+                navController.navigate("meal_details/${categoryId}")
             })
         }
-        composable(route = MEAL_DETAILS_SCREEN) {
+        composable(
+            route = "meal_details/{category_id}", // category_id name should be same as passed in navArgument
+            arguments = listOf(navArgument(ARGUMENT_CATEGORY_ID) { type = NavType.StringType })
+        ) { backStackEntry ->
+            val categoryId = backStackEntry.arguments?.getString(ARGUMENT_CATEGORY_ID)
             MealDetailsScreen(category = null)
         }
     }
 }
 
 const val MEALS_CATEGORIES_SCREEN = "meals_categories"
-const val MEAL_DETAILS_SCREEN = "meal_details"
+
+const val ARGUMENT_CATEGORY_ID = "category_id"
