@@ -1,15 +1,38 @@
 package com.example.composeapplication.ui.meals
 
+import androidx.lifecycle.LiveData
+import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import com.example.composeapplication.model.MealsCategoriesRepository
 import com.example.composeapplication.model.response.Category
+import com.example.composeapplication.model.response.MealsCategoriesResponse
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.launch
 
 class MealsCategoriesViewModel(
     val mealsCategoriesRepository: MealsCategoriesRepository = MealsCategoriesRepository()
 ) : ViewModel() {
+    private val mealsJob = Job()
+    private val _mealsState = MutableLiveData<MealsCategoryState>()
+    val mealsState: LiveData<MealsCategoryState> = _mealsState
 
-    suspend fun getMealsCategories(): MealsCategoryState {
-        return MealsCategoryState.Success(categoryList = mealsCategoriesRepository.getMealsCategories().categories)
+    init {
+        getMealsCategories()
+    }
+
+    fun getMealsCategories() {
+        val coroutineScope = CoroutineScope(context = mealsJob + Dispatchers.IO)
+        coroutineScope.launch {
+            val response: MealsCategoriesResponse = mealsCategoriesRepository.getMealsCategories()
+            _mealsState.postValue(MealsCategoryState.Success(categoryList = response.categories))
+        }
+    }
+
+    override fun onCleared() {
+        mealsJob.cancel()
+        super.onCleared()
     }
 }
 
