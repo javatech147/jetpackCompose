@@ -53,7 +53,7 @@ fun MealsCategory(category: Category) {
     Card(
         shape = RoundedCornerShape(8.dp),
         elevation = CardDefaults.cardElevation(4.dp),
-        modifier = Modifier.fillMaxWidth()
+        modifier = Modifier.fillMaxWidth(fraction = 0.8f)
     ) {
         Row {
             val imageLoader = LocalContext.current.imageLoader.newBuilder()
