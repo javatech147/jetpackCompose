@@ -1,0 +1,67 @@
+package com.example.composeapplication.ui.meals
+
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import coil3.compose.AsyncImage
+import coil3.imageLoader
+import coil3.util.DebugLogger
+import com.example.composeapplication.R
+import com.example.composeapplication.model.response.Category
+import com.example.composeapplication.ui.theme.ComposeApplicationTheme
+
+
+@Composable
+fun MealDetailsScreen(category: Category?) {
+    Column(
+        modifier = Modifier.fillMaxSize(),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        val imageLoader = LocalContext.current.imageLoader.newBuilder()
+            .logger(DebugLogger())
+            .build()
+        AsyncImage(
+            model = category?.imageUrl,
+            contentDescription = "Profile Picture",
+            modifier = Modifier
+                .size(size = 288.dp)
+                .padding(4.dp)
+                .align(alignment = Alignment.CenterHorizontally),
+            imageLoader = imageLoader
+        )
+        Text(
+            text = category?.name ?: "Category Name",
+            style = TextStyle(
+                color = MaterialTheme.colorScheme.primary,
+                fontSize = MaterialTheme.typography.headlineLarge.fontSize
+            ),
+            modifier = Modifier.padding(24.dp)
+        )
+        Text(
+            text = category?.description ?: "Category description text",
+            style = TextStyle(
+                color = MaterialTheme.colorScheme.primary,
+                fontSize = MaterialTheme.typography.titleMedium.fontSize
+            )
+        )
+    }
+}
+
+@Composable
+@Preview(showBackground = true)
+fun PreviewMealDetailsScreen() {
+    ComposeApplicationTheme {
+        MealDetailsScreen(category = null)
+    }
+}
