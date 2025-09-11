@@ -39,9 +39,10 @@ fun NavigationComposeRoute() {
             route = "meal_details/{$ARGUMENT_CATEGORY_ID}", // category_id name should be same as passed in navArgument
             arguments = listOf(navArgument(ARGUMENT_CATEGORY_ID) { type = NavType.StringType })
         ) { backStackEntry ->
-            val categoryId = backStackEntry.arguments?.getString(ARGUMENT_CATEGORY_ID)
+            val categoryId = backStackEntry.arguments?.getString(ARGUMENT_CATEGORY_ID).orEmpty()
             // val mealDetailViewModel = viewModel<MealDetailsViewModel>() // One way to instantiate ViewModel
             val mealDetailViewModel: MealDetailsViewModel = viewModel()    // Other way to instantiate ViewModel
+            mealDetailViewModel.getMealCategoryById(categoryId = categoryId)
             val mealCategory = mealDetailViewModel.mealCategoryState.value
             MealDetailsScreen(category = mealCategory)
         }
