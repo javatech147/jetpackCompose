@@ -1,5 +1,6 @@
 package com.example.composeapplication.ui.meals
 
+import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -66,7 +67,7 @@ fun MealsCategory(category: Category) {
             .fillMaxWidth()
             .padding(top = 16.dp, start = 16.dp, end = 16.dp)
     ) {
-        Row {
+        Row(modifier = Modifier.animateContentSize()) {
             val imageLoader = LocalContext.current.imageLoader.newBuilder()
                 .logger(DebugLogger())
                 .build()
