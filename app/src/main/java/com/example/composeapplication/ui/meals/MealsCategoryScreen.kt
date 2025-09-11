@@ -64,7 +64,8 @@ fun MealsCategory(category: Category) {
                 contentDescription = "Profile Picture",
                 modifier = Modifier
                     .size(size = 88.dp)
-                    .padding(4.dp),
+                    .padding(4.dp)
+                    .align(alignment = Alignment.CenterVertically),
                 imageLoader = imageLoader
             )
             Column(
