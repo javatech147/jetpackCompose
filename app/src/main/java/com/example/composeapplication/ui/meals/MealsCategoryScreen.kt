@@ -37,7 +37,7 @@ import coil3.util.DebugLogger
 import com.example.composeapplication.model.response.Category
 
 @Composable
-fun GetMealsCategories() {
+fun GetMealsCategories(onCategoryItemClick: (String) -> Unit) {
     val mealsCategoriesViewModel = viewModel<MealsCategoriesViewModel>()
     val mealsCategoryState: MealsCategoryState? =
         mealsCategoriesViewModel.mealsState.observeAsState().value
@@ -49,7 +49,7 @@ fun GetMealsCategories() {
             // LazyColumn(contentPadding = PaddingValues(all = 8.dp)) { // padding from all sides of the screen not for the item
             LazyColumn {
                 items(items = mealCategoryList) { mealItem ->
-                    MealsCategory(category = mealItem)
+                    MealsCategory(category = mealItem, onCategoryItemClick = onCategoryItemClick)
                 }
             }
         }
@@ -59,7 +59,7 @@ fun GetMealsCategories() {
 }
 
 @Composable
-fun MealsCategory(category: Category) {
+fun MealsCategory(category: Category, onCategoryItemClick: (String) -> Unit) {
     var isExpanded by remember { mutableStateOf(false) }
     Card(
         shape = RoundedCornerShape(8.dp),
@@ -67,6 +67,7 @@ fun MealsCategory(category: Category) {
         modifier = Modifier
             .fillMaxWidth()
             .padding(top = 16.dp, start = 16.dp, end = 16.dp)
+            .clickable(onClick = { onCategoryItemClick.invoke(category.id) })
     ) {
         Row(modifier = Modifier.animateContentSize()) {
             val imageLoader = LocalContext.current.imageLoader.newBuilder()
@@ -112,5 +113,5 @@ fun MealsCategory(category: Category) {
 @Preview(showBackground = true)
 @Composable
 fun DefaultPreviewGetMealsCategory() {
-    GetMealsCategories()
+    GetMealsCategories(onCategoryItemClick = {})
 }
