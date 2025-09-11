@@ -1,7 +1,6 @@
 package com.example.composeapplication.model.api
 
 import com.example.composeapplication.model.response.MealsCategoriesResponse
-import retrofit2.Call
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 import retrofit2.http.GET
@@ -9,7 +8,7 @@ import retrofit2.http.GET
 
 interface ApiService {
     @GET("categories.php")
-    fun getMealsCategory(): Call<MealsCategoriesResponse?>?
+    suspend fun getMealsCategory(): MealsCategoriesResponse
 }
 
 //https://www.themealdb.com/api/json/v1/1/categories.php
