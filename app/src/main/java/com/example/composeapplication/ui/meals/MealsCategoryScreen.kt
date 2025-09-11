@@ -8,7 +8,6 @@ import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.composeapplication.model.response.Category
-import com.example.composeapplication.ui.theme.ComposeApplicationTheme
 
 @Composable
 fun GetMealsCategories() {
@@ -33,8 +32,6 @@ fun GetMealsCategories() {
 
 @Preview(showBackground = true)
 @Composable
-fun DefaultPreviewMainActivity() {
-    ComposeApplicationTheme {
-        GetMealsCategories()
-    }
+fun DefaultPreviewGetMealsCategory() {
+    GetMealsCategories()
 }
