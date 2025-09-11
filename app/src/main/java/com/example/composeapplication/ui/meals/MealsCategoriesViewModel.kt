@@ -7,13 +7,10 @@ import androidx.lifecycle.viewModelScope
 import com.example.composeapplication.model.MealsCategoriesRepository
 import com.example.composeapplication.model.response.Category
 import com.example.composeapplication.model.response.MealsCategoriesResponse
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 
 class MealsCategoriesViewModel(
-    val mealsCategoriesRepository: MealsCategoriesRepository = MealsCategoriesRepository()
+    val mealsCategoriesRepository: MealsCategoriesRepository = MealsCategoriesRepository.getInstance()
 ) : ViewModel() {
     private val _mealsState = MutableLiveData<MealsCategoryState>()
     val mealsState: LiveData<MealsCategoryState> = _mealsState
