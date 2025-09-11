@@ -14,6 +14,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewmodel.compose.viewModel
 import coil3.compose.AsyncImage
 import coil3.imageLoader
 import coil3.util.DebugLogger
@@ -21,11 +22,16 @@ import com.example.composeapplication.R
 import com.example.composeapplication.model.response.Category
 import com.example.composeapplication.ui.theme.ComposeApplicationTheme
 
-
 @Composable
-fun MealDetailsScreen(category: Category?) {
+fun MealDetailsScreen(categoryId: String?) {
+    val mealDetailViewModel: MealDetailsViewModel = viewModel()
+    mealDetailViewModel.getMealCategoryById(categoryId = categoryId.orEmpty())
+    val category: Category? = mealDetailViewModel.mealCategoryState.value
+
     Column(
-        modifier = Modifier.fillMaxSize().padding(16.dp),
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(16.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         val imageLoader = LocalContext.current.imageLoader.newBuilder()
@@ -64,6 +70,6 @@ fun MealDetailsScreen(category: Category?) {
 @Preview(showBackground = true)
 fun PreviewMealDetailsScreen() {
     ComposeApplicationTheme {
-        MealDetailsScreen(category = null)
+        MealDetailsScreen(categoryId = null)
     }
 }
