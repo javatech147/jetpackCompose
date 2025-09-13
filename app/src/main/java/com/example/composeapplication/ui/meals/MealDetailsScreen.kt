@@ -1,6 +1,8 @@
 package com.example.composeapplication.ui.meals
 
-import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.animateColor
+import androidx.compose.animation.core.animateDp
+import androidx.compose.animation.core.updateTransition
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -39,8 +41,11 @@ fun MealDetailsScreen(categoryId: String?) {
     mealDetailViewModel.getMealCategoryById(categoryId = categoryId.orEmpty())
     val category: Category? = mealDetailViewModel.mealCategoryState.value
 
-    var isExpanded by remember { mutableStateOf(value = false) }
-    val imageSizeDp: Dp by animateDpAsState(targetValue = if (isExpanded) 388.dp else 88.dp)
+    var profilePictureState by remember { mutableStateOf(value = MealProfilePictureState.Normal) }
+    val transition = updateTransition(targetState = profilePictureState)
+    val imageSizeDp by transition.animateDp(targetValueByState = { it.size })
+    val imageColor by transition.animateColor(targetValueByState = { it.color })
+    val borderSizeDp by transition.animateDp(targetValueByState = { it.borderSize })
 
     Column(
         modifier = Modifier
@@ -50,7 +55,10 @@ fun MealDetailsScreen(categoryId: String?) {
     ) {
         Card(
             shape = CircleShape,
-            border = BorderStroke(width = 4.dp, color = Color.Magenta)
+            border = BorderStroke(
+                width = borderSizeDp,
+                color = imageColor
+            )
         ) {
             val imageLoader = LocalContext.current.imageLoader.newBuilder()
                 .logger(DebugLogger())
@@ -68,7 +76,13 @@ fun MealDetailsScreen(categoryId: String?) {
             )
         }
         Button(
-            onClick = { isExpanded = !isExpanded },
+            onClick = {
+                profilePictureState = if (profilePictureState == MealProfilePictureState.Normal) {
+                    MealProfilePictureState.Expanded
+                } else {
+                    MealProfilePictureState.Normal
+                }
+            },
             modifier = Modifier.padding(16.dp)
         ) {
             Text("Change state of meal image")
@@ -89,6 +103,11 @@ fun MealDetailsScreen(categoryId: String?) {
             )
         )
     }
+}
+
+enum class MealProfilePictureState(val color: Color, val size: Dp, val borderSize: Dp) {
+    Normal(color = Color.Magenta, size = 88.dp, borderSize = 4.dp),
+    Expanded(color = Color.Green, size = 288.dp, borderSize = 8.dp)
 }
 
 @Composable
