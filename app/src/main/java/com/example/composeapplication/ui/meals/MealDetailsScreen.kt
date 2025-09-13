@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Button
+import androidx.compose.material3.Card
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -16,7 +17,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.TextStyle
@@ -46,21 +46,24 @@ fun MealDetailsScreen(categoryId: String?) {
             .padding(16.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        val imageLoader = LocalContext.current.imageLoader.newBuilder()
-            .logger(DebugLogger())
-            .build()
-        AsyncImage(
-            model = category?.imageUrl,
-            contentDescription = "Profile Picture",
-            placeholder = painterResource(R.drawable.ic_launcher_background),
-            fallback = painterResource(R.drawable.ic_launcher_background),
-            modifier = Modifier
-                .size(size = imageSizeDp)
-                .padding(4.dp)
-                .clip(shape = CircleShape)
-                .align(alignment = Alignment.CenterHorizontally),
-            imageLoader = imageLoader
-        )
+        Card(
+            shape = CircleShape
+        ) {
+            val imageLoader = LocalContext.current.imageLoader.newBuilder()
+                .logger(DebugLogger())
+                .build()
+            AsyncImage(
+                model = category?.imageUrl,
+                contentDescription = "Profile Picture",
+                placeholder = painterResource(R.drawable.ic_launcher_background),
+                fallback = painterResource(R.drawable.ic_launcher_background),
+                modifier = Modifier
+                    .size(size = imageSizeDp)
+                    .padding(4.dp)
+                    .align(alignment = Alignment.CenterHorizontally),
+                imageLoader = imageLoader
+            )
+        }
         Button(
             onClick = { isExpanded = !isExpanded },
             modifier = Modifier.padding(16.dp)
