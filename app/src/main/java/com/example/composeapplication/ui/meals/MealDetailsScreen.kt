@@ -8,7 +8,9 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.MaterialTheme
@@ -41,6 +43,8 @@ fun MealDetailsScreen(categoryId: String?) {
     mealDetailViewModel.getMealCategoryById(categoryId = categoryId.orEmpty())
     val category: Category? = mealDetailViewModel.mealCategoryState.value
 
+    val scrollState = rememberScrollState(0)
+
     var profilePictureState by remember { mutableStateOf(value = MealProfilePictureState.Normal) }
     val transition = updateTransition(targetState = profilePictureState)
     val imageSizeDp by transition.animateDp(targetValueByState = { it.size })
@@ -50,6 +54,7 @@ fun MealDetailsScreen(categoryId: String?) {
     Column(
         modifier = Modifier
             .fillMaxSize()
+            .verticalScroll(scrollState)
             .padding(16.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
