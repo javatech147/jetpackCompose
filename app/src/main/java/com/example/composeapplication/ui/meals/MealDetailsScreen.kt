@@ -1,6 +1,7 @@
 package com.example.composeapplication.ui.meals
 
 import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -17,6 +18,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.TextStyle
@@ -47,7 +49,8 @@ fun MealDetailsScreen(categoryId: String?) {
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Card(
-            shape = CircleShape
+            shape = CircleShape,
+            border = BorderStroke(width = 4.dp, color = Color.Magenta)
         ) {
             val imageLoader = LocalContext.current.imageLoader.newBuilder()
                 .logger(DebugLogger())
